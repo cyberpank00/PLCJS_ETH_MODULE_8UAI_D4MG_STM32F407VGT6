@@ -66,6 +66,10 @@ pins removed — they belong to `board/`), `SystemClock_Config` (PLLN 320),
 `configTOTAL_HEAP_SIZE` 20480 (also in the `.ioc`). `board_early_pins()` sits in
 `USER CODE BEGIN 1` of `main()`.
 
+The `.ioc` mirrors the board GPIO, idle levels and SPI1 pins. SPI1 is owned by
+the register-level driver: do not add a generated `MX_SPI1_Init()` call.
+Keep `board_early_pins()` before HAL and the scan timers under application control. PC8 is RCLK; PA8 (nOE) must start high.
+
 ## Module map (`Application/`)
 
 | Module | Responsibility |
